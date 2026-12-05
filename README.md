@@ -1,0 +1,3 @@
+- **Nama:** Dimas Akhmad Nuragung
+- **NIM:** 152025063
+- **Deskripsi:** Program Python berbasis CLI untuk mengambil dan menampilkan informasi profil serta daftar repository publik pengguna GitHub menggunakan GitHub REST API.
