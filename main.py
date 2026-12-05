@@ -12,6 +12,17 @@ def ambil_user(username):
         return None
 
 
+def ambil_repo(username):
+    url = f"https://api.github.com/users/{username}/repos"
+    try:
+        respons = requests.get(url, timeout=10)
+        if respons.status_code == 200:
+            return respons.json()
+        return None
+    except requests.RequestException:
+        return None
+
+
 def tampilkan_profil(data):
     print("\n=== PROFIL GITHUB ===")
     print(f"Username      : {data.get('login')}")
@@ -31,6 +42,15 @@ def main():
         return
 
     tampilkan_profil(user_data)
+
+    repos = ambil_repo(username)
+    print("\n=== 5 REPOSITORY PERTAMA ===")
+    if repos:
+        for i, repo in enumerate(repos[:5], start=1):
+            bahasa = repo.get("language") or "Tidak terdeteksi"
+            print(f"{i}. {repo.get('name')} ({bahasa})")
+    else:
+        print("Tidak ada repository publik atau gagal mengambil data repository.")
 
 
 if __name__ == "__main__":
