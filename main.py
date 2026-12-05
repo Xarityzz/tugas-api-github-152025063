@@ -10,3 +10,28 @@ def ambil_user(username):
         return None
     except requests.RequestException:
         return None
+
+
+def tampilkan_profil(data):
+    print("\n=== PROFIL GITHUB ===")
+    print(f"Username      : {data.get('login')}")
+    print(f"Nama          : {data.get('name') or 'Tidak diatur'}")
+    print(f"Repo Publik   : {data.get('public_repos')}")
+    print(f"Followers     : {data.get('followers')}")
+    print(f"Following     : {data.get('following')}")
+    print(f"Dibuat pada   : {data.get('created_at')}")
+
+
+def main():
+    username = input("Masukkan username GitHub: ").strip()
+    user_data = ambil_user(username)
+
+    if user_data is None:
+        print(f"User '{username}' tidak ditemukan.")
+        return
+
+    tampilkan_profil(user_data)
+
+
+if __name__ == "__main__":
+    main()
